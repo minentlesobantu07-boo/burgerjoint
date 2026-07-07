@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Burger Joint & Grill</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#111;
+    color:#fff;
+    line-height:1.6;
+}
+
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:rgba(0,0,0,0.95);
+    padding:15px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+}
+
+.logo{
+    font-size:1.5rem;
+    font-weight:700;
+    color:#ffb703;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:25px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#ffb703;
+}
+
+.hero{
+    min-height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+    url("https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1400&q=80");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero-content h1{
+    font-size:4rem;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    font-size:1.2rem;
+    max-width:800px;
+    margin:auto;
+    margin-bottom:30px;
+}
+
+.button-group{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 32px;
+    background:#e63946;
+    color:white;
+    text-decoration:none;
+    border-radius:30px;
+    transition:0.3s;
+    border:none;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background:#ffb703;
+    color:#111;
+}
+
+.whatsapp-order{
+    background:#25D366;
+}
+
+section{
+    padding:100px 10%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:2.5rem;
+    margin-bottom:50px;
+    color:#ffb703;
+}
+
+.about{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+}
+
+.about img{
+    width:100%;
+    border-radius:15px;
+}
+
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.menu-card{
+    background:#1b1b1b;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    transition:0.3s;
+}
+
+.menu-card:hover{
+    transform:translateY(-8px);
+}
+
+.menu-card h3{
+    color:#ffb703;
+    margin-bottom:10px;
+}
+
+.franchise{
+    text-align:center;
+}
+
+.franchise p{
+    max-width:800px;
+    margin:auto;
+    margin-bottom:25px;
+}
+
+.contact-container{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+}
+
+.contact-info h3{
+    color:#ffb703;
+    margin-bottom:15px;
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+input, textarea{
+    padding:15px;
+    border:none;
+    border-radius:8px;
+}
+
+textarea{
+    resize:none;
+    height:150px;
+}
+
+footer{
+    background:#000;
+    text-align:center;
+    padding:25px;
+}
+
+/* Floating WhatsApp Button */
+
+.whatsapp-btn{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    background:#25D366;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-decoration:none;
+    font-size:30px;
+    z-index:9999;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    transition:0.3s;
+}
+
+.whatsapp-btn:hover{
+    transform:scale(1.1);
+}
+
+@media(max-width:768px){
+
+    header{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero-content h1{
+        font-size:2.5rem;
+    }
+
+    .about,
+    .contact-container{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🍔 The Burger Joint & Grill</div>
+
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#franchise">Franchise</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+
+        <h1>Premium Burgers & Sizzling Grills</h1>
+
+        <p>
+            Welcome to The Burger Joint & Grill, your ultimate destination for premium,
+            mouthwatering burgers and sizzling grills. Enjoy healthier, more satisfying
+            meals made from the finest ingredients.
+        </p>
+
+        <div class="button-group">
+            <a href="#menu" class="btn">Explore Our Menu</a>
+
+            <a
+            href="https://wa.me/27622471602?text=Hello%20The%20Burger%20Joint%20%26%20Grill%2C%20I%20would%20like%20to%20place%20an%20order."
+            class="btn whatsapp-order"
+            target="_blank">
+            Order Now
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<section id="about">
+
+    <h2 class="section-title">About Us</h2>
+
+    <div class="about">
+
+        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1200&q=80" alt="Burger">
+
+        <div>
+
+            <p>
+                Founded by Trillion Cart Investments (Pty) Ltd, The Burger Joint & Grill
+                is dedicated to transforming the fast-food experience by offering healthier,
+                more satisfying meals without compromising on taste.
+            </p>
+
+            <br>
+
+            <p>
+                Our mission is simple: to serve delicious, nutritious burgers and grills
+                made from the highest quality ingredients while empowering aspiring
+                entrepreneurs through exciting franchise opportunities.
+            </p>
+
+            <br>
+
+            <p>
+                Whether you're here to enjoy a flavorful meal or start your own business,
+                we're committed to delivering excellence in every bite and every step
+                of the way.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="menu">
+
+    <h2 class="section-title">Popular Menu Items</h2>
+
+    <div class="menu-grid">
+
+        <div class="menu-card">
+            <h3>Classic Beef Burger</h3>
+            <p>Premium beef patty with fresh toppings.</p>
+        </div>
+
+        <div class="menu-card">
+            <h3>Chicken Deluxe Burger</h3>
+            <p>Grilled chicken breast with signature sauce.</p>
+        </div>
+
+        <div class="menu-card">
+            <h3>BBQ Grill Combo</h3>
+            <p>Flame grilled meat served with fries.</p>
+        </div>
+
+        <div class="menu-card">
+            <h3>Loaded Fries</h3>
+            <p>Crispy fries topped with cheese and sauce.</p>
+        </div>
+
+        <div class="menu-card">
+            <h3>Family Feast</h3>
+            <p>A complete meal for sharing with loved ones.</p>
+        </div>
+
+        <div class="menu-card">
+            <h3>Milkshakes</h3>
+            <p>Chocolate, Vanilla and Strawberry flavours.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="franchise">
+
+    <h2 class="section-title">Franchise Opportunities</h2>
+
+    <div class="franchise">
+
+        <p>
+            Looking to own a successful food business? Partner with The Burger Joint & Grill
+            and become part of a growing brand focused on quality, innovation and customer satisfaction.
+        </p>
+
+        <p>
+            We provide operational support, branding assistance, training and proven
+            business systems to help you succeed.
+        </p>
+
+        <a href="#contact" class="btn">Become a Franchise Partner</a>
+
+    </div>
+
+</section>
+
+<section id="contact">
+
+    <h2 class="section-title">Contact Us</h2>
+
+    <div class="contact-container">
+
+        <div class="contact-info">
+
+            <h3>Get In Touch</h3>
+
+            <p>📞 062 247 1602</p>
+            <p>✉ info@burgerjointgrill.co.za</p>
+            <p>📍 Western Cape, South Africa</p>
+
+            <br>
+
+            <p>
+                We'd love to hear from you. Contact us for orders,
+                partnerships, franchise enquiries or general information.
+            </p>
+
+            <br>
+
+            <a
+            href="https://wa.me/27622471602?text=Hello%20The%20Burger%20Joint%20%26%20Grill%2C%20I%20would%20like%20to%20place%20an%20order."
+            class="btn whatsapp-order"
+            target="_blank">
+            Order on WhatsApp
+            </a>
+
+        </div>
+
+        <form>
+
+            <input type="text" placeholder="Full Name" required>
+
+            <input type="email" placeholder="Email Address" required>
+
+            <textarea placeholder="Your Message"></textarea>
+
+            <button class="btn" type="submit">
+                Send Message
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 The Burger Joint & Grill. All Rights Reserved.</p>
+</footer>
+
+<!-- Floating WhatsApp Button -->
+
+<a
+href="https://wa.me/27622471602?text=Hello%20The%20Burger%20Joint%20%26%20Grill%2C%20I%20would%20like%20to%20place%20an%20order."
+class="whatsapp-btn"
+target="_blank">
+💬
+</a>
+
+</body>
+</html>
